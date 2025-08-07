@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Pregunta Especial ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .question {
+            font-size: 28px;
+            color: #d63384;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-accept {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(238, 90, 82, 0.4);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            color: white;
+            transition: all 0.5s ease;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+        }
+
+        .sunflower-container {
+            display: none;
+            text-align: center;
+        }
+
+        .sunflower {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: grow 1s ease-out;
+        }
+
+        .success-message {
+            font-size: 24px;
+            color: #d63384;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .love-message {
+            font-size: 18px;
+            color: #666;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        @keyframes grow {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 20px;
+            animation: sparkle 2s ease-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div id="proposal">
+            <div class="question">
+                💕 ¿Quieres ser mi novia? 💕
+            </div>
+            <p style="color: #666; font-size: 16px;">
+                He estado pensando mucho en esto... y me encantaría que fueras parte especial de mi vida ❤️
+            </p>
+            <div class="buttons">
+                <button class="btn btn-accept" onclick="acceptProposal()">
+                    ¡Sí, acepto! 💖
+                </button>
+                <button class="btn btn-cancel" id="cancelBtn" onclick="rejectProposal()">
+                    No, gracias 😅
+                </button>
+            </div>
+        </div>
+
+        <div class="sunflower-container" id="sunflowerContainer">
+            <div class="success-message">
+                ¡Sí dijiste que sí! 🎉
+            </div>
+            <div class="sunflower">🌻</div>
+            <div class="love-message">
+                Como este girasol siempre busca el sol,<br>
+                yo siempre buscaré tu sonrisa ☀️💛
+            </div>
+            <div class="love-message">
+                ¡Gracias por hacer mi día el más feliz! 😊❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let rejectCount = 0;
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            // Remover el corazón después de la animación
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Crear corazones cada cierto tiempo
+        setInterval(createHeart, 800);
+
+        function rejectProposal() {
+            rejectCount++;
+            
+            // Reducir el tamaño del botón
+            const newSize = Math.max(0.3, 1 - (rejectCount * 0.2));
+            cancelBtn.style.transform = `scale(${newSize})`;
+            
+            // Cambiar el texto según las veces que lo presione
+            const messages = [
+                "¿Estás segura? 🥺",
+                "Piénsalo mejor 😢",
+                "Por favor... 🥹",
+                "Una oportunidad 😭",
+                "Soy muy pequeño ya 😂"
+            ];
+            
+            if (rejectCount <= messages.length) {
+                cancelBtn.textContent = messages[rejectCount - 1];
+            }
+            
+            // Si el botón se vuelve muy pequeño, ponerle un mensaje divertido
+            if (rejectCount >= 5) {
+                cancelBtn.style.fontSize = '10px';
+                cancelBtn.textContent = '🤏';
+            }
+            
+            // Agregar un efecto de vibración
+            cancelBtn.style.animation = 'none';
+            setTimeout(() => {
+                cancelBtn.style.animation = '';
+            }, 100);
+        }
+
+        function acceptProposal() {
+            // Ocultar la propuesta
+            document.getElementById('proposal').style.display = 'none';
+            
+            // Mostrar el girasol
+            document.getElementById('sunflowerContainer').style.display = 'block';
+            
+            // Crear efecto de estrellas/brillos
+            createSparkles();
+            
+            // Cambiar el fondo a algo más alegre
+            document.body.style.background = 'linear-gradient(135deg, #ffeaa7 0%, #fab1a0 50%, #fd79a8 100%)';
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 1 + 's';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 2000);
+                }, i * 200);
+            }
+        }
+
+        // Crear algunos corazones iniciales
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 1000);
+        }
+    </script>
+</body>
+</html>
